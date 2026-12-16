@@ -9,7 +9,7 @@ DESCRIPTION="Local-first Warframe collection and relic companion (prebuilt binar
 HOMEPAGE="https://github.com/Deftera186/tennoscope"
 
 MY_TAG="${PV/_/-}"
-MY_DEB="TennoScope_0.15.1_amd64.deb"
+MY_DEB="TennoScope_${PV}_amd64.deb"
 
 SRC_URI="
 	amd64? (
