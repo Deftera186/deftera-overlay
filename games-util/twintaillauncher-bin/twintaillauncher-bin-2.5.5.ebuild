@@ -29,12 +29,15 @@ KEYWORDS="~amd64"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
-	x11-libs/gtk+:3
-	net-libs/webkit-gtk:4.1
-	net-libs/libsoup:3.0
 	dev-libs/glib:2
+	dev-libs/libayatana-appindicator
+	sys-apps/dbus
+	virtual/zlib
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
+	x11-libs/gtk+:3
+	net-libs/libsoup:3.0
+	net-libs/webkit-gtk:4.1
 "
 
 QA_PREBUILT="
@@ -52,20 +55,17 @@ src_unpack() {
 }
 
 src_install() {
-	# Main binary
 	into /usr
 	dobin usr/bin/${MY_PN}
 
-	# Resources (reaper, winetricks, game patches, UI locales)
 	insinto /usr/lib/${MY_PN}/resources
 	doins -r usr/lib/${MY_PN}/resources/*
 
-	# doins flattens modes to 0644; restore the executable bit on the
-	# helper programs the launcher spawns (upstream ships them 0755).
+	# Restore executable modes on helpers invoked by the launcher.
 	fperms 0755 /usr/lib/${MY_PN}/resources/reaper
 	fperms 0755 /usr/lib/${MY_PN}/resources/winetricks
+	fperms 0755 /usr/lib/${MY_PN}/resources/suspend_start.exe
 
-	# Icons
 	doicon -s 32 usr/share/icons/hicolor/32x32/apps/${MY_PN}.png
 	doicon -s 128 usr/share/icons/hicolor/128x128/apps/${MY_PN}.png
 
@@ -74,6 +74,5 @@ src_install() {
 	newins "usr/share/icons/hicolor/256x256@2/apps/${MY_PN}.png" \
 		${MY_PN}.png
 
-	# Desktop file
 	domenu usr/share/applications/${MY_PN}.desktop
 }
