@@ -5,7 +5,7 @@ EAPI=8
 
 inherit desktop systemd xdg
 
-DESCRIPTION="AWS Client VPN GUI desktop client (GTK)"
+DESCRIPTION="AWS Client VPN desktop client"
 HOMEPAGE="https://aws.amazon.com/vpn/client-vpn-download/"
 SRC_URI="https://d20adtppz83p9s.cloudfront.net/GTK/${PV}/awsvpnclient_amd64.deb -> ${P}_amd64.deb"
 
@@ -87,6 +87,8 @@ src_install() {
 }
 
 pkg_preinst() {
+	xdg_pkg_preinst
+
 	rm -f "${T}/awsvpnclient-legacy-enabled" "${T}/awsvpnclient-legacy-active" || die
 
 	if [[ -d /run/systemd/system ]]; then
