@@ -29,6 +29,7 @@ RDEPEND="
 	media-libs/mesa
 	net-print/cups
 	sys-apps/dbus
+	sys-apps/iproute2
 	sys-apps/systemd
 	virtual/libudev
 	x11-libs/cairo
@@ -105,6 +106,7 @@ pkg_preinst() {
 
 pkg_postinst() {
 	xdg_pkg_postinst
+	xdg_icon_cache_update
 
 	if [[ -d /run/systemd/system ]]; then
 		systemctl daemon-reload || die
@@ -130,4 +132,5 @@ pkg_prerm() {
 
 pkg_postrm() {
 	xdg_pkg_postrm
+	xdg_icon_cache_update
 }

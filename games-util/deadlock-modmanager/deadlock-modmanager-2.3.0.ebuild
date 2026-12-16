@@ -26,6 +26,7 @@ RDEPEND="
 	dev-libs/glib:2
 	dev-libs/openssl:=
 	dev-util/desktop-file-utils
+	llvm-runtimes/libcxx
 	net-libs/libsoup:3.0
 	net-libs/webkit-gtk:4.1
 	x11-libs/cairo
@@ -50,8 +51,9 @@ BDEPEND="
 "
 
 pkg_setup() {
-	filter-flags -flto
-	filter-ldflags -flto
+	filter-lto
+	filter-flags -ffat-lto-objects
+	filter-ldflags '-flto*'
 }
 
 src_compile() {
