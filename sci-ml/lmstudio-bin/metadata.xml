@@ -13,15 +13,15 @@
 
 		This package installs the prebuilt amd64 binary published by
 		upstream as a .deb release artifact under /opt/LM-Studio. The
-		Electron 38 / Chromium 140 runtime and its supporting libraries are
-		bundled inside that prefix; only a small set of system X11/GTK/glibc
+		Electron runtime and its supporting libraries are bundled inside
+		that prefix; only a small set of system X11/GTK/glibc
 		libraries is pulled in via RDEPEND.
 
 		Models and settings are stored under ~/.lmstudio. A modern x86-64
 		CPU with AVX2 is required.
 	</longdescription>
 	<upstream>
-		<doc>https://lmstudio.ai/docs</doc>
-		<changelog>https://lmstudio.ai/blog</changelog>
+		<doc>https://lmstudio.ai/docs/app</doc>
+		<changelog>https://lmstudio.ai/changelog</changelog>
 	</upstream>
 </pkgmetadata>
