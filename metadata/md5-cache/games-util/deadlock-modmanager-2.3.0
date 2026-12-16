@@ -1,0 +1,15 @@
+BDEPEND=|| ( >=dev-lang/rust-1.85.0 >=dev-lang/rust-bin-1.85.0 ) dev-lang/nasm dev-lang/perl dev-libs/protobuf llvm-core/clang llvm-runtimes/libcxx >=net-libs/nodejs-24.22.1 >=sys-apps/pnpm-bin-11.18.0 virtual/pkgconfig
+DEFINED_PHASES=compile install postinst postrm preinst setup
+DESCRIPTION=Mod manager for Valve's Deadlock (Tauri + Rust)
+EAPI=8
+HOMEPAGE=https://github.com/deadlock-mod-manager/deadlock-mod-manager
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=desktop flag-o-matic xdg
+KEYWORDS=~amd64
+LICENSE=GPL-3+
+RDEPEND=app-arch/bzip2 dev-db/sqlite dev-libs/glib:2 dev-libs/openssl:= dev-util/desktop-file-utils net-libs/libsoup:3.0 net-libs/webkit-gtk:4.1 x11-libs/cairo x11-libs/gdk-pixbuf x11-libs/gtk+:3 x11-libs/pango x11-misc/xdg-utils
+RESTRICT=mirror network-sandbox
+SLOT=0
+SRC_URI=https://github.com/deadlock-mod-manager/deadlock-mod-manager/archive/refs/tags/v2.3.0.tar.gz -> deadlock-modmanager-2.3.0.tar.gz
+_eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg	3ef49a87c52c8b77c476351195dfe575	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=0acc8f4d137c32ec5aa34839fd7c9cc2
