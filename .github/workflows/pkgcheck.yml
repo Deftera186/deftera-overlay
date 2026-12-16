@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   scan:
     name: pkgcheck scan
@@ -16,15 +19,22 @@ jobs:
       options: --user root
     steps:
       - name: Check out overlay
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           path: deftera
 
       - name: Check out ::gentoo (shallow)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
         with:
           repository: gentoo-mirror/gentoo
           path: gentoo
+          fetch-depth: 1
+
+      - name: Check out ::guru (shallow)
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: gentoo-mirror/guru
+          path: guru
           fetch-depth: 1
 
       - name: Configure pkgcore repos
@@ -37,10 +47,15 @@ jobs:
           [gentoo]
           location = ${GITHUB_WORKSPACE}/gentoo
           EOF
+          cat > /etc/portage/repos.conf/guru.conf <<EOF
+          [guru]
+          location = ${GITHUB_WORKSPACE}/guru
+          masters = gentoo
+          EOF
           cat > /etc/portage/repos.conf/deftera.conf <<EOF
           [deftera]
           location = ${GITHUB_WORKSPACE}/deftera
-          masters = gentoo
+          masters = gentoo guru
           EOF
           ln -sf "${GITHUB_WORKSPACE}/gentoo/profiles/default/linux/amd64/23.0" /etc/portage/make.profile
 
@@ -48,5 +63,5 @@ jobs:
         run: |
           pkgcheck scan \
             --repo "${GITHUB_WORKSPACE}/deftera" \
-            --filter latest \
+            --exit error,warning,style \
             -R FancyReporter
