@@ -5,17 +5,12 @@ EAPI=8
 
 inherit desktop xdg
 
-# Upstream versions the release directory by major.minor (e.g. "17.5") and
-# the .deb basename by major only (e.g. "vstudio_x64_17_lin.deb"); the
-# actual binary's internal version is the full three-component PV.
-MY_PV_DIR="${PV%.*}"
+# Upstream uses the full release in the directory and only the major version in the basename.
+MY_PV_DIR="${PV}"
 MY_PV_MAJOR="${PV%%.*}"
 
 DESCRIPTION="GUI client for DuckDB, ValentinaDB, MongoDB, MySQL, PostgreSQL, MSSQL & SQLite"
-HOMEPAGE="
-	https://www.valentina-db.com/en/valentina-studio-overview
-	https://www.valentina-db.com/en/studio/download
-"
+HOMEPAGE="https://www.valentina-db.net/"
 SRC_URI="
 	amd64? (
 		https://valentina-db.com/download/prev_releases/${MY_PV_DIR}/lin_64/vstudio_x64_${MY_PV_MAJOR}_lin.deb
@@ -29,41 +24,27 @@ LICENSE="Valentina-EULA"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-# Proprietary binary blob: cannot redistribute, ships prebuilt ELFs (Qt6,
-# ICU, Valentina runtime, DB drivers) that must NOT be stripped.
+# Proprietary prebuilt application; do not redistribute or strip bundled binaries.
 RESTRICT="bindist mirror strip"
 
-# Runtime deps. The bundle ships its own Qt6, ICU, OpenSSL and Valentina
-# runtime under /opt/VStudio/{qt,vcomponents,lib}, so only the libraries
-# those prebuilt ELFs actually link against on the host are listed here.
-# Derived from ldd on vstudio, libQt6XcbQpa.so.6, libQt6WaylandClient.so.6
-# and the bundled driver/plugin .so files.
+# Host libraries required by the application, Qt plugins, and database drivers.
 RDEPEND="
-	app-arch/bzip2
+	app-arch/brotli
 	app-arch/zstd
-	dev-libs/double-conversion
-	dev-libs/expat
 	dev-libs/glib:2
-	dev-libs/libb2
-	dev-libs/libffi
-	dev-libs/libpcre2
 	dev-libs/wayland
-	media-gfx/graphite2
 	media-libs/fontconfig
 	media-libs/freetype
-	media-libs/harfbuzz
 	media-libs/libglvnd
-	media-libs/libpng:0/16
-	media-libs/md4c
+	media-libs/mesa
 	sys-apps/dbus
-	sys-apps/systemd
-	sys-apps/util-linux
+	sys-devel/gcc
+	virtual/krb5
 	virtual/zlib
 	x11-libs/libX11
-	x11-libs/libXau
-	x11-libs/libXdmcp
+	x11-libs/libdrm
 	x11-libs/libxcb
-	x11-libs/libxkbcommon
+	x11-libs/libxkbcommon[X]
 	x11-libs/xcb-util
 	x11-libs/xcb-util-cursor
 	x11-libs/xcb-util-image
@@ -90,30 +71,19 @@ src_unpack() {
 }
 
 src_install() {
-	# Application tree: /opt/VStudio/...
-	# cp -a preserves the executable bits on the bundled ELFs (the main
-	# vstudio binary, Qt6 libs, ICU, OpenSSL, driver/plugin .so files,
-	# pg_dump, pg_restore).
-	insinto /opt
-	# `insinto` + `doins` would clobber file modes; copy by hand instead.
+	# Preserve executable modes in the bundled application tree.
 	mkdir -p "${ED}/opt" || die
 	cp -a "${S}/opt/VStudio" "${ED}/opt/" || die "Failed to install /opt/VStudio tree"
 
-	# Convenience symlinks on PATH. We ship two basenames so that
-	# .desktop-aware launchers (which read Name=) and dmenu/wmenu-run
-	# style PATH launchers (which only see basenames) both surface the
-	# package under a name the user would actually type. Qt resolves the
-	# symlink before locating qt.conf, so the bundled Plugins path keeps
-	# working regardless of which symlink is invoked.
+	# Replace the malformed Python forwarding ELF with a relative library symlink.
+	rm -f "${ED}/opt/VStudio/vcomponents/vextensions/python3/lib/libpython3.so" || die
+	dosym libpython3.13.so.1.0 /opt/VStudio/vcomponents/vextensions/python3/lib/libpython3.so
+
+	# Expose both the upstream and product command names.
 	dosym ../../opt/VStudio/vstudio /usr/bin/vstudio
 	dosym ../../opt/VStudio/vstudio /usr/bin/valentina-studio
 
-	# Desktop file. Upstream's Icon= uses an absolute path under /opt and
-	# its Name/GenericName are both the cryptic "VStudio", so launcher
-	# search by "valentina" or "studio" finds nothing. Rewrite to a
-	# logical icon name (so themes apply) and to the product's real name
-	# (so launchers surface it), then install the upstream 128x128 PNG
-	# into hicolor.
+	# Normalize the desktop name, generic name, and icon for launcher search.
 	local desktop="${S}/usr/share/applications/vstudio.desktop"
 	[[ -f "${desktop}" ]] || die "expected desktop file missing: ${desktop}"
 	sed -i \

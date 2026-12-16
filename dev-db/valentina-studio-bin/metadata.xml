@@ -21,7 +21,6 @@
 		obtained from Paradigma Software on first launch.
 	</longdescription>
 	<upstream>
-		<doc>https://valentina-db.com/dokuwiki/doku.php?id=valentina:studio:start</doc>
-		<changelog>https://valentina-db.com/dokuwiki/doku.php?id=valentina:releases:releases</changelog>
+		<changelog>https://www.valentina-db.net/category/valentina-projects/</changelog>
 	</upstream>
 </pkgmetadata>
