@@ -14,12 +14,10 @@ database](https://api.gentoo.org/overlays/repositories.xml) as
 
 ## Status
 
-* **Quality:** experimental — best-effort, no warranty.
-* **Architectures:** `~amd64` only.
-* **Masters:** `gentoo`. Some packages additionally depend on the
-  [`::guru`](https://wiki.gentoo.org/wiki/Project:GURU) overlay
-  (notably `sys-apps/pnpm-bin`); enable `::guru` if you intend to
-  build any source-based ebuild here.
+* **Quality:** experimental, best-effort, no warranty.
+* **Architectures:** defined per ebuild; see each package's `KEYWORDS`.
+* **Masters:** `gentoo` and [`::guru`](https://wiki.gentoo.org/wiki/Project:GURU).
+  Enable both repositories before installing packages from this overlay.
 
 ## Installation
 
@@ -31,8 +29,8 @@ can be added by name:
 
 ```sh
 sudo emerge --ask app-eselect/eselect-repository
-sudo eselect repository enable deftera
-sudo emaint sync --repo deftera
+sudo eselect repository enable guru deftera
+sudo emaint sync --repo guru --repo deftera
 ```
 
 ### Using `layman` (legacy)
@@ -57,6 +55,7 @@ location = /var/db/repos/deftera
 sync-type = git
 sync-uri = https://github.com/Deftera186/deftera-overlay.git
 auto-sync = yes
+masters = gentoo guru
 EOF
 ```
 
@@ -83,13 +82,19 @@ Use. To allow it to install:
 echo 'sci-ml/lmstudio-bin LM-Studio' | sudo tee /etc/portage/package.license/lmstudio-bin
 ```
 
+`dev-util/zcode-bin` ships under the ZCode EULA. To allow it to install:
+
+```sh
+echo 'dev-util/zcode-bin ZCode-EULA' | sudo tee /etc/portage/package.license/zcode-bin
+```
+
 ## Quality assurance
 
 Every change is scanned with [`pkgcheck`](https://github.com/pkgcore/pkgcheck)
 in CI before merge. Run locally with:
 
 ```sh
-pkgcheck scan -r /var/db/repos/deftera
+pkgcheck scan --repo /var/db/repos/deftera --exit error,warning,style
 ```
 
 ## Reporting issues / contributing
@@ -100,6 +105,6 @@ Open an issue or pull request at
 ## License
 
 Overlay metadata (ebuilds, scripts, Manifests) is distributed under the
-GNU General Public License v2 — same as the Gentoo main tree. Bundled
+GNU General Public License v2, matching the Gentoo main tree. Bundled
 upstream packages retain their own licenses (see each package's
 `LICENSE` variable).
