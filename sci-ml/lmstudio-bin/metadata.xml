@@ -22,6 +22,6 @@
 	</longdescription>
 	<upstream>
 		<doc>https://lmstudio.ai/docs/app</doc>
-		<changelog>https://lmstudio.ai/changelog</changelog>
+		<changelog>https://lmstudio.ai/changelog/lmstudio</changelog>
 	</upstream>
 </pkgmetadata>

@@ -6,15 +6,11 @@
 		<name>Liav Mordouch</name>
 	</maintainer>
 	<longdescription lang="en">
-		Official AWS Client VPN GUI for Linux. A GTK frontend (.NET 8) plus a
-		privileged background daemon that spawns OpenVPN on demand to connect
-		to AWS Client VPN endpoints. Self-contained: ships its own .NET runtime
-		and a musl-linked OpenSSL/OpenVPN under /opt/awsvpnclient.
-
-		Note: the bundled OpenSSL refuses to start unless its FIPS module
-		integrity file (fipsmodule.cnf) has been provisioned via
-		`openssl fipsinstall`. This ebuild's pkg_postinst runs that step
-		automatically (mirroring upstream's .deb postinst).
+		Official AWS Client VPN graphical and command-line client for Linux.
+		The Electron frontend communicates with a privileged background service
+		over gRPC, and the service spawns OpenVPN on demand to connect to AWS
+		Client VPN endpoints. The application and its bundled OpenSSL/OpenVPN
+		runtime are installed under /opt/awsvpnclient.
 	</longdescription>
 	<upstream>
 		<doc>https://docs.aws.amazon.com/vpn/latest/clientvpn-user/user-getting-started.html</doc>

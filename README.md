@@ -39,6 +39,7 @@ sudo emaint sync --repo guru --repo deftera
 still works:
 
 ```sh
+sudo layman -a guru
 sudo layman -a deftera
 ```
 
@@ -47,8 +48,17 @@ sudo layman -a deftera
 Only needed if you cannot use `eselect-repository` or `layman`:
 
 ```sh
-sudo mkdir -p /var/db/repos/deftera
+sudo mkdir -p /var/db/repos/guru /var/db/repos/deftera
+sudo git clone https://github.com/gentoo-mirror/guru.git /var/db/repos/guru
 sudo git clone https://github.com/Deftera186/deftera-overlay.git /var/db/repos/deftera
+sudo tee /etc/portage/repos.conf/guru.conf <<'EOF'
+[guru]
+location = /var/db/repos/guru
+sync-type = git
+sync-uri = https://github.com/gentoo-mirror/guru.git
+auto-sync = yes
+masters = gentoo
+EOF
 sudo tee /etc/portage/repos.conf/deftera.conf <<'EOF'
 [deftera]
 location = /var/db/repos/deftera
@@ -57,6 +67,7 @@ sync-uri = https://github.com/Deftera186/deftera-overlay.git
 auto-sync = yes
 masters = gentoo guru
 EOF
+sudo emaint sync --repo guru --repo deftera
 ```
 
 ## Accepting proprietary licenses
