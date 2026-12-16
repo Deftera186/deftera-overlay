@@ -19,8 +19,8 @@
 		<flag name="X">Enable support for X11 applications (XWayland)</flag>
 	</use>
 	<upstream>
-		<remote-id type="github">WillPower3309/swayfx</remote-id>
-		<bugs-to>https://github.com/WillPower3309/swayfx/issues</bugs-to>
-		<changelog>https://github.com/WillPower3309/swayfx/releases</changelog>
+		<remote-id type="github">wlrfx/swayfx</remote-id>
+		<bugs-to>https://github.com/wlrfx/swayfx/issues</bugs-to>
+		<changelog>https://github.com/wlrfx/swayfx/releases</changelog>
 	</upstream>
 </pkgmetadata>

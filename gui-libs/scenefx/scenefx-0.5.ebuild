@@ -23,20 +23,20 @@ IUSE="examples X"
 
 DEPEND="
 	>=dev-libs/wayland-1.24.0
-	>=x11-libs/libdrm-2.4.129
-	media-libs/mesa[egl(+),gles2(+)]
-	>=x11-libs/pixman-0.43.0
-	media-libs/libglvnd
-	>=x11-libs/libxkbcommon-1.8.0
 	>=gui-libs/wlroots-0.20.0:0.20=[X?]
+	media-libs/libglvnd
+	media-libs/mesa[egl(+),gles2(+)]
+	>=x11-libs/libdrm-2.4.129
+	>=x11-libs/libxkbcommon-1.8.0
+	>=x11-libs/pixman-0.43.0
 "
 RDEPEND="${DEPEND}"
 BDEPEND="
-	>=dev-libs/wayland-protocols-1.35
-	>=dev-build/meson-0.59.0
-	virtual/pkgconfig
+	>=dev-build/meson-1.3
 	dev-build/ninja
+	>=dev-libs/wayland-protocols-1.41
 	dev-util/wayland-scanner
+	virtual/pkgconfig
 "
 
 src_configure() {
