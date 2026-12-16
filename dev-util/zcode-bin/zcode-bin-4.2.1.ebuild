@@ -20,23 +20,10 @@ LICENSE="ZCode-EULA"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-# The deb's internal Version: is 3.8.1-5310 (upstream build number,
-# not encoded in the CDN path or filename). If a same-PV re-spin ever
-# changes the archive, the Manifest digest mismatch is the symptom;
-# re-pin by re-hashing the new artifact.
-
-# Proprietary binary blob: the terms forbid redistribution, and the .deb
-# ships prebuilt ELFs (the Electron app, its bundled Chromium libs,
-# ffmpeg, Vulkan/SwiftShader, plus vendored ripgrep/bfs/ugrep tools)
-# that must NOT be stripped.
+# Proprietary prebuilt application; do not redistribute or strip bundled binaries.
 RESTRICT="bindist mirror strip"
 
-# Runtime deps. ZCode bundles its own Electron under /opt/ZCode, so this
-# list is the set of host libraries those prebuilt ELFs actually link
-# against, derived from DT_NEEDED across every ELF in the archive plus
-# the extra libraries upstream's own .deb `Depends:` field and the
-# Electron runtime dlopen() at launch (libnotify, libsecret, libXtst,
-# libXScrnSaver). libudev is consumed via the systemd/eudev split.
+# Derived from bundled ELF DT_NEEDED entries and upstream's Debian dependencies.
 RDEPEND="
 	app-accessibility/at-spi2-core
 	app-crypt/libsecret
@@ -85,31 +72,23 @@ src_unpack() {
 }
 
 src_install() {
-	# Application tree -> /opt/ZCode (upstream's own install prefix, as
-	# referenced by the shipped .desktop Exec= and the /usr/bin/zcode
-	# symlink in the .deb postinst). cp -a preserves the executable bits
-	# on the bundled ELFs (zcode, chrome-sandbox, chrome_crashpad_handler,
-	# the *.so blobs, and the vendored ripgrep/bfs/ugrep tools).
+	# Preserve executable modes in the bundled application tree.
 	mkdir -p "${ED}/opt" || die
 	cp -a "${S}/opt/ZCode" "${ED}/opt/" || die "Failed to install /opt/ZCode tree"
 
-	# Electron's setuid sandbox helper: upstream's .deb postinst chmods
-	# it 4755 only when unprivileged user namespaces are unavailable;
-	# on a kernel with working user namespaces Chromium does not need
-	# the helper at all. Install it setuid anyway (tightened to 4711 as
-	# ::gentoo's Electron packages do) so the sandbox also works under
-	# hardened kernels with user namespaces disabled.
+	# Drop the AArch64 SSH helper shipped in the amd64 artifact.
+	rm -f "${ED}/opt/ZCode/resources/app.asar.unpacked/node_modules/ssh2/lib/protocol/crypto/build/Release/sshcrypto.node" || die
+
+	# Match Gentoo's Electron sandbox permissions for hardened kernels.
 	fperms 4711 /opt/ZCode/chrome-sandbox
 
-	# The main binary is a V8/JIT engine: mark it so a PaX/hardened kernel
-	# permits RWX/mprotect. No-op on a vanilla kernel.
+	# Permit V8/JIT memory mappings on PaX kernels.
 	pax-mark m "${ED}/opt/ZCode/zcode"
 
 	# Convenience launcher on PATH (mirrors the .deb postinst symlink).
 	dosym ../../opt/ZCode/zcode /usr/bin/zcode
 
-	# Desktop file. Upstream's copy is already valid; normalise Exec= to
-	# the PATH name so the menu entry and the CLI agree.
+	# Use the PATH launcher in the desktop entry.
 	local desktop="${S}/usr/share/applications/zcode.desktop"
 	[[ -f "${desktop}" ]] || die "expected desktop file missing: ${desktop}"
 	sed -i \
@@ -118,8 +97,6 @@ src_install() {
 		|| die "sed on desktop file failed"
 	domenu "${desktop}"
 
-	# Icons. Upstream ships a full set of sized hicolor PNGs; install
-	# each into its matching bucket so icon themes resolve `Icon=zcode`.
 	local icon size
 	for icon in "${S}"/usr/share/icons/hicolor/*/apps/zcode.png; do
 		size=$(basename "$(dirname "$(dirname "${icon}")")")
