@@ -11,7 +11,7 @@ HOMEPAGE="https://fonts.google.com/icons https://github.com/google/material-desi
 # Upstream does not publish versioned releases of the variable fonts;
 # pin to a known commit on master under variablefont/. Bump PV to the
 # commit date (YYYYMMDD) and update MDI_COMMIT to bump.
-MDI_COMMIT="e083cc60a0828fdd3b404cea0cb8a5b900e9c23e"
+MDI_COMMIT="10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7"
 MDI_BASE="https://raw.githubusercontent.com/google/material-design-icons/${MDI_COMMIT}/variablefont"
 
 SRC_URI="
