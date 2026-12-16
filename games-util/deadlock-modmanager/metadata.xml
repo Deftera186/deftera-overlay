@@ -14,6 +14,6 @@
 		because pnpm/cargo fetch dependencies during the build.
 	</longdescription>
 	<upstream>
-		<remote-id type="github">Stormix/deadlock-modmanager</remote-id>
+		<remote-id type="github">deadlock-mod-manager/deadlock-mod-manager</remote-id>
 	</upstream>
 </pkgmetadata>

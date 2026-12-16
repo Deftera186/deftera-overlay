@@ -3,5 +3,5 @@ Type=Application
 Name=Deadlock Mod Manager
 Exec=deadlock-modmanager
 Icon=deadlock-modmanager
-Categories=Game;Utility;
+Categories=Game;
 StartupNotify=true
