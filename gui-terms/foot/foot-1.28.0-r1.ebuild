@@ -22,7 +22,7 @@ COMMON_DEPEND="
 	dev-libs/wayland
 	>=media-libs/fcft-3.3.1
 	media-libs/fontconfig
-	x11-libs/libxkbcommon
+	>=x11-libs/libxkbcommon-1.6.0
 	x11-libs/pixman
 	grapheme-clustering? (
 		dev-libs/libutf8proc:=[-cjk]
@@ -37,7 +37,7 @@ DEPEND="
 RDEPEND="
 	${COMMON_DEPEND}
 	|| (
-		~gui-apps/foot-terminfo-${PV}
+		~gui-terms/foot-terminfo-${PV}
 		>=sys-libs/ncurses-6.3[-minimal]
 	)
 	utempter? ( sys-libs/libutempter )
@@ -45,6 +45,7 @@ RDEPEND="
 BDEPEND="
 	app-text/scdoc
 	dev-util/wayland-scanner
+	sys-libs/ncurses
 	verify-sig? ( sec-keys/openpgp-keys-dnkl )
 "
 
@@ -68,7 +69,8 @@ src_configure() {
 		-Ddocs=enabled
 		-Dthemes=true
 		-Dime=true
-		-Dterminfo=disabled
+		-Dterminfo=enabled
+		-Dterminfo-base-name=foot-extra
 		$(meson_feature grapheme-clustering)
 		$(meson_use test tests)
 		-Dutmp-backend=$(usex utempter libutempter none)

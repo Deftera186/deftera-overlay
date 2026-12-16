@@ -1,6 +1,8 @@
 dev-db
+dev-util
 games-util
-gui-apps
+gui-libs
+gui-terms
 media-fonts
 net-analyzer
 net-vpn
